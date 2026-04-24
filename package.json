@@ -1,0 +1,52 @@
+{
+    "name": "wechat-html-to-markdown-kit",
+    "version": "0.1.0",
+    "description": "Convert WeChat Official Account article HTML into readable Markdown for Obsidian.",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "bin": {
+        "wechat-md": "./dist/cli.js"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "tsup && node --test",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "tsc --noEmit && prettier --check ."
+    },
+    "dependencies": {
+        "cheerio": "^1.2.0",
+        "turndown": "^7.2.4",
+        "turndown-plugin-gfm": "^1.0.2"
+    },
+    "devDependencies": {
+        "@types/node": "^25.6.0",
+        "@types/turndown": "^5.0.6",
+        "prettier": "^3.0.0",
+        "tsup": "^8.5.1",
+        "typescript": "^5.9.3"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "keywords": [
+        "wechat",
+        "markdown",
+        "obsidian",
+        "html-to-markdown",
+        "mp-weixin"
+    ],
+    "license": "MIT"
+}
